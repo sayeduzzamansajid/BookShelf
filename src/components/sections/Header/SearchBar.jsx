@@ -1,5 +1,5 @@
 
-function SearchBar(props) {
+function SearchBar() {
     return (
         <div className="hidden md:flex flex-1 max-w-md mx-4">
             <div className="relative w-full">

@@ -1,7 +1,6 @@
-import React from 'react';
 import GenreCard from './Filter/GenreCard';
 
-function MobileGenreChip({genres}) {
+function MobileGenreChip({ genres }) {
     return (
         <div className="lg:hidden mb-6">
             <div className="flex items-center justify-between mb-2.5">
@@ -20,7 +19,7 @@ function MobileGenreChip({genres}) {
 
             {/* <!-- Horizontal Scrollable Genre Pills --> */}
             <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
-                <button data-genre="all" className="filter-genre shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold font-mono-code border transition-all cursor-pointer bg-[#0077BC] text-white border-[#0077BC] min-h-[40px]">
+                <button data-genre="all" className="filter-genre shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold font-mono-code border transition-all cursor-pointer bg-[#0077BC] text-white border-[#0077BC] min-h-10">
                     All (50)
                 </button>
                 {
