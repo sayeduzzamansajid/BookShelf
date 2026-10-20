@@ -23,7 +23,7 @@ function MobileGenreChip({ genres }) {
                     All (50)
                 </button>
                 {
-                    genres.map(genre => <GenreCard genre={genre} />)
+                    genres.map(genre => <GenreCard key={genre} genre={genre} />)
                 }
             </div>
         </div>

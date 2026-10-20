@@ -1,13 +1,13 @@
-import {useEffect,useContext} from 'react';
+import { useEffect } from 'react';
+import { useBooks } from '../../../../hooks/useBooks';
 import sortBooksList from "../../../../utils/sortBookList";
 import BookGrid from "./BookGrid";
 import BookListHeader from "./BookListHeader";
-import { BooksContext } from '../../../../context/BooksContext';
 
 
 function BookListing() {
 
-    const { allBooks, setSortedBooks, sortedBooks, sortby, setSortby } = useContext(BooksContext);
+    const { allBooks, setSortedBooks, sortedBooks, sortby, setSortby } = useBooks();
 
     //handlers 
     const handleSortBooks = (e) => {

@@ -45,7 +45,7 @@ function BookCard({ book }) {
                 {/* Action Button */}
                 <button
                     // onClick={() => onToggleShelf(book)}
-                    className={`btn-toggle-reading-list w-full py-3 px-4 rounded-xl font-mono-code font-bold text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer min-h-[44px] ${isInShelf
+                    className={`btn-toggle-reading-list w-full py-3 px-4 rounded-xl font-mono-code font-bold text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer min-h-11 ${isInShelf
                         ? 'bg-neutral-800 hover:bg-[#DC2626] text-white border border-neutral-700 hover:border-red-600'
                         : 'bg-[#0077BC] hover:bg-[#006097] text-white shadow-md hover:shadow-[#0077BC]/30'
                         }`}

@@ -1,6 +1,6 @@
 
 function GenreCard({ genre }) {
-    console.log(genre);
+    // console.log(genre);
     return (
         <button
             data-genre="all"
