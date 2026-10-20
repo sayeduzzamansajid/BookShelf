@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { getBooks, getGenres } from '../api/apis';
 import { BooksContext } from '../context/BooksContext';
+import sortBooksList from '../utils/sortBookList';
 
 
 export default function BooksProvider({ children }) {
@@ -17,6 +18,8 @@ export default function BooksProvider({ children }) {
 
     //sorting, filter, others states
     const [sortby, setSortby] = useState('newest');
+    const [selectedGenre, setSelectedGenre] = useState('all');
+    const [selectedRating, setSelectedRating] = useState('0');
 
 
 
@@ -26,17 +29,19 @@ export default function BooksProvider({ children }) {
         setError(null);
         try {
             const params = {};
+            if (selectedGenre && selectedGenre !== 'all') params.genre = selectedGenre;
+            if (selectedRating && selectedRating !== '0') params.minRating = selectedRating;
+            params.sort = 'newest';
             const data = await getBooks(params);
             const fetchedBooks = data.data || [];
             setAllBooks(fetchedBooks);
-            setSortedBooks(fetchedBooks);
 
         } catch (err) {
             setError(err.message || 'Failed to fetch books. Ensure the backend is running on port 4020.');
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [selectedGenre, selectedRating]);
 
     //useEffect for fetching all Books at once 
 
@@ -48,6 +53,15 @@ export default function BooksProvider({ children }) {
     }, [fetchAllBooks]);
 
 
+    // Client-side sorting on books
+    useEffect(() => {
+        const initFetch = async () => {
+            await setSortedBooks(sortBooksList(allBooks, sortby));
+        };
+        initFetch();
+
+    }, [allBooks, sortby]);
+
     // Fetch available genres once on mount
     useEffect(() => {
         getGenres()
@@ -56,17 +70,29 @@ export default function BooksProvider({ children }) {
     }, []);
 
 
+    // Reset filters helper
+    const resetFilters = useCallback(() => {
+        setSelectedGenre('all');
+        setSelectedRating('0');
+    }, []);
+
+
     // Spotlight pick (first sorted book)
     const spotlightBook = sortedBooks.length > 0 ? sortedBooks[0] : null;
 
     const value = {
-        allBooks,
+        allBooks, setAllBooks,
         sortedBooks, setSortedBooks,
         genres,
         loading,
         error,
         spotlightBook,
-        sortby, setSortby
+        sortby, setSortby,
+        selectedGenre, setSelectedGenre,
+        selectedRating, setSelectedRating,
+        resetFilters,
+
+
     };
 
     return (
