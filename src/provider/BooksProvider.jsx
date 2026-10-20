@@ -1,7 +1,6 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { getBooks, getGenres } from '../api/apis';
 import { BooksContext } from '../context/BooksContext';
-import sortBooksList from '../utils/sortBookList';
 
 
 export default function BooksProvider({ children }) {
@@ -48,6 +47,7 @@ export default function BooksProvider({ children }) {
         initFetch();
     }, [fetchAllBooks]);
 
+
     // Fetch available genres once on mount
     useEffect(() => {
         getGenres()
@@ -60,7 +60,7 @@ export default function BooksProvider({ children }) {
     const spotlightBook = sortedBooks.length > 0 ? sortedBooks[0] : null;
 
     const value = {
-        allBooks, 
+        allBooks,
         sortedBooks, setSortedBooks,
         genres,
         loading,

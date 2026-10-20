@@ -1,7 +1,7 @@
-import Footer from "../components/sections/Footer";
+import BookCatalog from "../components/sections/BookCatalog/BookCatalog";
+import Footer from "../components/sections/Footer/Footer";
 import Header from "../components/sections/Header/Header";
-import Hero from "../components/sections/Hero";
-import Main from "../components/sections/Main";
+import Hero from "../components/sections/Hero/Hero";
 
 
 function HomePage(props) {
@@ -9,7 +9,7 @@ function HomePage(props) {
         <>
             <Header {...props} />
             <Hero />
-            <Main />
+            <BookCatalog />
             <Footer />
         </>
     );
