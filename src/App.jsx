@@ -1,15 +1,14 @@
 import './App.css'
-import Header from './components/sections/Header'
-import Hero from './components/sections/Hero'
-import Main from './components/sections/Main'
+import Pages from './components/Pages'
+import BooksProvider from './provider/BooksProvider'
 
 function App() {
 
   return (
     <>
-      <Header />
-      <Hero />
-      <Main />
+      <BooksProvider>
+        <Pages />
+      </BooksProvider>
     </>
   )
 }
