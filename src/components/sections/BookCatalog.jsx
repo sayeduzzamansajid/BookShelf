@@ -1,10 +1,25 @@
-import { useContext } from 'react';
+import { useContext, useEffect } from 'react';
 import { BooksContext } from '../../context/BooksContext';
 import BookCard from '../shared/BookCard';
+import sortBooksList from '../../utils/sortBookList';
 
 function BookCatalog() {
-    const { allBooks } = useContext(BooksContext);
-    console.log(allBooks);
+    const { allBooks,setSortedBooks,sortedBooks, sortby, setSortby } = useContext(BooksContext);
+
+    //handlers 
+    const handleSortBooks = (e) => {
+        const sortby = e.target.value;
+        // console.log(sortby);
+        setSortby(sortby);
+    }
+
+    //effects for sort functionality 
+    useEffect(() => {
+        console.log(allBooks);
+        setSortedBooks(sortBooksList(allBooks, sortby));
+    }, [allBooks, sortby,setSortedBooks]);
+
+    // console.log(allBooks);
     return (
         <section className="flex-1 w-full">
 
@@ -21,6 +36,7 @@ function BookCatalog() {
                     <label htmlFor="sort-select" className="text-xs font-mono-code uppercase font-bold text-neutral-400 shrink-0">Sort By:</label>
                     <div className="relative flex-1 sm:flex-initial">
                         <select
+                            onChange={handleSortBooks}
                             id="sort-select"
                             className="w-full sm:w-auto appearance-none bg-neutral-900 border border-neutral-700 text-white text-xs font-mono-code font-bold rounded-xl pl-3.5 pr-8 py-2.5 focus:outline-none focus:border-[#0077BC] cursor-pointer min-h-[44px]"
                         >
@@ -38,7 +54,7 @@ function BookCatalog() {
             {/* <!-- Book Cards Grid --> */}
             <div id="books-grid" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
                 {
-                    allBooks.map(book => <BookCard key={book.id} book={book} />)
+                    sortedBooks.map(book => <BookCard key={book.id} book={book} />)
                 }
             </div>
 

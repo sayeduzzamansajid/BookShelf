@@ -17,7 +17,7 @@ export default function BooksProvider({ children }) {
     const [genres, setGenres] = useState([]);
 
     //sorting, filter, others states
-    const [sort, setSort] = useState('newest');
+    const [sortby, setSortby] = useState('newest');
 
 
 
@@ -30,6 +30,7 @@ export default function BooksProvider({ children }) {
             const data = await getBooks(params);
             const fetchedBooks = data.data || [];
             setAllBooks(fetchedBooks);
+            setSortedBooks(fetchedBooks);
 
         } catch (err) {
             setError(err.message || 'Failed to fetch books. Ensure the backend is running on port 4020.');
@@ -59,16 +60,13 @@ export default function BooksProvider({ children }) {
     const spotlightBook = sortedBooks.length > 0 ? sortedBooks[0] : null;
 
     const value = {
-        fetchAllBooks,
-        allBooks,
-        sortedBooks,
-        setSortedBooks,
+        allBooks, 
+        sortedBooks, setSortedBooks,
         genres,
         loading,
         error,
         spotlightBook,
-        sort,
-        setSort,
+        sortby, setSortby
     };
 
     return (
