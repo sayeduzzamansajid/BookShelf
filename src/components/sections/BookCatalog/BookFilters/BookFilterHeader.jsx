@@ -1,5 +1,7 @@
+import { useBooks } from "../../../../hooks/useBooks";
 
 function BookFilterHeader() {
+    const {resetFilters} =useBooks();
     return (
         <div className="flex items-center justify-between pb-4 mb-6 border-b border-neutral-800">
             <div className="flex items-center gap-2 text-white">
@@ -9,6 +11,7 @@ function BookFilterHeader() {
                 <h2 className="font-display text-base tracking-wide uppercase">Filters</h2>
             </div>
             <button
+            onClick={resetFilters}
                 id="btn-reset-filters"
                 className="text-xs font-mono-code font-bold text-neutral-400 hover:text-[#DC2626] transition-colors cursor-pointer"
             >
