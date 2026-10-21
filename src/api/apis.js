@@ -23,7 +23,7 @@ export async function getGenres() {
   if (!res.ok) throw new Error('Failed to fetch genres');
   return res.json();
 }
-//data structure - get reading list array of obj 
+// data structure - get reading list array of obj 
 // [
 //     {
 //         "id": 38,

@@ -12,6 +12,7 @@ export default function BooksProvider({ children }) {
     // All and displayed book lists
     const [allBooks, setAllBooks] = useState([]);
     const [sortedBooks, setSortedBooks] = useState([]);
+    const [spotlightBook, setSpotlightBook] = useState(null);
 
     // Genres from server state
     const [genres, setGenres] = useState([]);
@@ -35,6 +36,14 @@ export default function BooksProvider({ children }) {
             const data = await getBooks(params);
             const fetchedBooks = data.data || [];
             setAllBooks(fetchedBooks);
+            if (fetchedBooks.length > 0) {
+                const randomIndex = Math.floor(Math.random() * Math.min(fetchedBooks.length, 49));
+                console.log("random index ",randomIndex);
+
+                setSpotlightBook(fetchedBooks[randomIndex]);
+            } else {
+                setSpotlightBook(null);
+            }
 
         } catch (err) {
             setError(err.message || 'Failed to fetch books. Ensure the backend is running on port 4020.');
@@ -78,7 +87,16 @@ export default function BooksProvider({ children }) {
 
 
     // Spotlight pick (first sorted book)
-    const spotlightBook = sortedBooks.length > 0 ? sortedBooks[0] : null;
+    // const spotlightBook = sortedBooks.length > 0 ? sortedBooks[0] : null;
+
+    // Random value generated once per provider mount
+    // const [randomValue] = useState(() => Math.random());
+
+    // Select random spotlight book
+    // const spotlightBook = allBooks.length > 0
+    //     ? allBooks[Math.floor(randomValue * allBooks.length)]
+    //     : allBooks[Math.floor(randomValue)];
+
 
     const value = {
         allBooks, setAllBooks,

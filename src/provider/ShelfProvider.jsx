@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { addToReadingList, getReadingList, removeFromReadingList, updateReadingProgress } from '../api/apis';
 import { ShelfContext } from '../context/ShelfContext';
-import { getReadingList,updateReadingProgress } from '../api/apis';
 
 
 export function ShelfProvider({ children }) {
@@ -41,31 +41,55 @@ export function ShelfProvider({ children }) {
     // const summary = useMemo(() => computeSummary(shelfItems), [shelfItems]);
     // const shelfCount = shelfItems.length;
 
+
+
+
+    //book is in shelf or not 
+    const isBookInShelf = useCallback((bookId) => {
+        return shelfedBooks.some(item => item.bookId === bookId);
+    }, [shelfedBooks]);
+
+
+
     // Toggle book in shelf (Add or Remove)
-    // const toggleShelf = useCallback(async (book) => {
-    //     const existingItem = shelfItems.find(i => i.bookId === book.id);
-    //     if (existingItem) {
-    //         // Optimistically remove from state
-    //         setShelfItems(prev => prev.filter(i => i.id !== existingItem.id));
-    //         try {
-    //             await removeFromReadingList(existingItem.id);
-    //             console.log(`"${book.title}" removed from your shelf.`, 'info');
-    //         } catch {
-    //             // Rollback on error
-    //             setShelfItems(prev => [...prev, existingItem]);
-    //             console.log('Failed to remove book from shelf.', 'error');
-    //         }
-    //     } else {
-    //         try {
-    //             await addToReadingList(book.id);
-    //             // Refresh to get full populated book record
-    //             await fetchBookShelf();
-    //             console.log(`"${book.title}" added to your shelf!`, 'success');
-    //         } catch {
-    //             console.log('Failed to add book to shelf.', 'error');
-    //         }
-    //     }
-    // }, [shelfItems, fetchBookShelf]);
+
+    const toggleShelf = useCallback(async (book) => {
+
+        const existingItem = shelfedBooks.find(
+            item => item.bookId === book.id
+        );
+
+        if (existingItem) {
+            try {
+                // Remove book from shelf
+                await removeFromReadingList(existingItem.id);
+                console.log(`"${book.title}" removed from your shelf.`, 'info');
+                setShelfedBooks(prev =>
+                    prev.filter(item => item.id !== existingItem.id)
+                );
+            } catch {
+                // Rollback on error
+                setShelfedBooks(prev => [...prev, existingItem]);
+                console.log('Failed to remove book from shelf.', 'error');
+            }
+        } else {
+            try {// Add book to shelf
+                await addToReadingList(book.id);
+
+                // Refresh shelf to get complete book data
+                await fetchBookShelf();
+                console.log(`"${book.title}" added to your shelf!`, 'success');
+
+            } catch (err) {
+                console.log('Failed to add book to shelf.', err.message);
+            }
+
+        }
+
+    }, [shelfedBooks, fetchBookShelf]);
+
+
+
 
     // Update reading progress (0, 25, 50, 75, 100)
     const updateProgress = useCallback(async (readingId, progress) => {
@@ -100,7 +124,9 @@ export function ShelfProvider({ children }) {
         shelfedBooks,
         loading,
         error,
+        isBookInShelf,
         updateProgress,
+        toggleShelf
 
     };
 
