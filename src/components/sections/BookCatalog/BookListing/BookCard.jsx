@@ -1,6 +1,27 @@
+import { useState } from 'react';
+import { useShelf } from "../../../../hooks/useShelf";
 
 function BookCard({ book }) {
-    const isInShelf = false;
+    const { toggleShelf, isBookInShelf, } = useShelf();
+
+    const isInShelf = isBookInShelf(book.id);
+
+    const [isUpdating, setIsUpdating] = useState(false);
+
+    const handleToggleShelf = async () => {
+
+        setIsUpdating(true);
+
+        try {
+            await toggleShelf(book);
+        } catch (error) {
+            console.error("Shelf update failed:", error);
+        } finally {
+            setIsUpdating(false);
+        }
+    };
+
+
     return (
         <article className="group bg-[#111111] rounded-xl border border-neutral-800/80 hover:border-[#0077BC] transition-all duration-300 flex flex-col overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-[#0077BC]/10 hover:-translate-y-1">
             {/* Book Cover Container */}
@@ -44,24 +65,28 @@ function BookCard({ book }) {
 
                 {/* Action Button */}
                 <button
-                    // onClick={() => onToggleShelf(book)}
+                    onClick={() => handleToggleShelf(book)}
+                    disabled={isUpdating}
                     className={`btn-toggle-reading-list w-full py-3 px-4 rounded-xl font-mono-code font-bold text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer min-h-11 ${isInShelf
                         ? 'bg-neutral-800 hover:bg-[#DC2626] text-white border border-neutral-700 hover:border-red-600'
                         : 'bg-[#0077BC] hover:bg-[#006097] text-white shadow-md hover:shadow-[#0077BC]/30'
                         }`}
                 >
-                    <>
-                        <svg className="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                        </svg>
-                        Remove from Shelf
-                    </>
-                    <>
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" />
-                        </svg>
-                        Add to Shelf
-                    </>
+                    {
+                        isInShelf ? <>
+                            <svg className="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            Remove from Shelf
+                        </> : <>
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" />
+                            </svg>
+                            Add to Shelf
+                        </>
+                    }
+
+
 
                 </button>
             </div>

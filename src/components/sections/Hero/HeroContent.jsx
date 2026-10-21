@@ -1,8 +1,10 @@
+import { useBooks } from "../../../hooks/useBooks";
 import { useShelf } from "../../../hooks/useShelf";
 
 function HeroContent({ onPageToggle }) {
     
     const { shelfedBooks,loading } = useShelf();
+    const {allBooks} =useBooks()
     if (loading) {
         return <div>Loading</div>;
     }
@@ -27,7 +29,7 @@ function HeroContent({ onPageToggle }) {
 
             {/* <!-- Value Subtext --> */}
             <p className="text-neutral-300 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed mb-6 sm:mb-8 font-normal">
-                Explore {shelfedBooks.length} handpicked engineering classics, productivity breakthroughs, and timeless literature. Track reading progress in real time, filter by genre, and elevate your personal bookshelf.
+                Explore {allBooks.length} handpicked engineering classics, productivity breakthroughs, and timeless literature. Track reading progress in real time, filter by genre, and elevate your personal bookshelf.
             </p>
 
             {/* <!-- Primary & Secondary CTA Buttons --> */}
@@ -42,7 +44,7 @@ function HeroContent({ onPageToggle }) {
                 }}
                     className="px-6 py-3.5 bg-[#0077BC] hover:bg-[#006097] text-white font-mono-code font-bold rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-lg shadow-[#0077BC]/30 hover:shadow-[#0077BC]/50 hover:-translate-y-0.5 transition-all min-h-12"
                 >
-                    <span>Explore {shelfedBooks.length} Books</span>
+                    <span>Explore {allBooks.length} Books</span>
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
                 </button>
 
