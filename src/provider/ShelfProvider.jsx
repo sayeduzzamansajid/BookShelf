@@ -1,6 +1,14 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState,useMemo } from 'react';
 import { addToReadingList, getReadingList, removeFromReadingList, updateReadingProgress } from '../api/apis';
 import { ShelfContext } from '../context/ShelfContext';
+
+
+function computeSummary(items) {
+  const total = items.length;
+  const reading = items.filter(i => i.progress > 0 && i.progress < 100).length;
+  const completed = items.filter(i => i.progress === 100).length;
+  return { totalBooks: total, currentlyReading: reading, completedBooks: completed };
+}
 
 
 export function ShelfProvider({ children }) {
@@ -38,8 +46,8 @@ export function ShelfProvider({ children }) {
     // }, [shelfBookIds]);
 
     // Compute metrics
-    // const summary = useMemo(() => computeSummary(shelfItems), [shelfItems]);
-    // const shelfCount = shelfItems.length;
+    const summary = useMemo(() => computeSummary(shelfedBooks), [shelfedBooks]);
+    const shelfBookCount = shelfedBooks.length;
 
 
 
@@ -123,12 +131,14 @@ export function ShelfProvider({ children }) {
 
     const value = {
         shelfedBooks,
+        shelfBookCount,
         loading,
         error,
         isBookInShelf,
         updateProgress,
         toggleShelf,
-        removeFromShelf
+        removeFromShelf,
+        summary,
 
     };
 

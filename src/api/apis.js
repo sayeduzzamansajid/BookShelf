@@ -108,5 +108,5 @@ export async function getReadingListSummary() {
   console.log(`Reading: ${data.currentlyReading}`);
   console.log(`Completed: ${data.completedBooks}`);
   if (!res.ok) throw new Error('Failed to fetch reading list summary');
-  return res.json();
+  return data;
 }
