@@ -9,9 +9,7 @@ function Header({ onPageToggle }) {
                 <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
 
                     {/* <!-- Logo & Brand Identity --> */}
-                    <button onClick={() => onPageToggle("home")}>
                         <Logo />
-                    </button>
 
                     {/* <!-- Desktop Search Bar with Debounce --> */}
                     <SearchBar />

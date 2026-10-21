@@ -1,13 +1,7 @@
+import { ratings } from '../../../../../data/data';
 import RatingPills from './RatingPills';
 
 function RatingFilter() {
-
-    const ratings = [
-        { id: 1, value: '0', label: 'Any Rating', display: 'All' },
-        { id: 2, value: '4.8', label: '★ ★ ★ ★ ★', display: '4.8+ Stars', amber: true },
-        { id: 3, value: '4.6', label: '★ ★ ★ ★ ☆', display: '4.6+ Stars', amber: true },
-    ];
-
 
     return (
         <div className="mb-6">
