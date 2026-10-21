@@ -1,9 +1,8 @@
+import MyShelf from "../components/sections/MyShelf/MyShelf";
 
 function ShelfPage() {
     return (
-        <div>
-            Shelf Page
-        </div>
+        <MyShelf/>
     );
 }
 

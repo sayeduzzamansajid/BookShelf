@@ -20,3 +20,31 @@ export async function getGenres() {
   if (!res.ok) throw new Error('Failed to fetch genres');
   return res.json();
 }
+//data structure 
+// [
+//     {
+//         "id": 38,
+//         "bookId": 47,
+//         "progress": 0,
+//         "addedAt": "2026-10-20 05:29:23",
+//         "book": {
+//             "id": 47,
+//             "title": "Meditations",
+//             "author": "Md Salahuddin",
+//             "genre": "Philosophy",
+//             "rating": 4.7,
+//             "publishedYear": 2022,
+//             "description": "The personal Stoic journals of the Roman Emperor on duty, self-discipline, and tranquility.",
+//             "coverImage": "assets/images/books/book-47.svg",
+//             "price": "$14.99"
+//         }
+//     },
+
+// ]
+
+// Reading List API - geting reading list
+export async function getReadingList() {
+  const res = await fetch(`${BASE_URL}/reading-list`);
+  if (!res.ok) throw new Error('Failed to fetch reading list');
+  return res.json();
+}
