@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, useMemo } from 'react';
 import { addToReadingList, getReadingList, removeFromReadingList, updateReadingProgress } from '../api/apis';
 import { ShelfContext } from '../context/ShelfContext';
+import { showToast } from '../components/common/ToastContainer';
 
 
 function computeSummary(items) {
@@ -71,14 +72,15 @@ export function ShelfProvider({ children }) {
             try {
                 // Remove book from shelf
                 await removeFromReadingList(existingItem.id);
-                console.log(`"${book.title}" removed from your shelf.`, 'info');
+                showToast(`"${book.title}" removed from your shelf.`, 'info');
+                // showToast(`"${book.title}" removed from your shelf.`, 'info');
                 setShelfedBooks(prev =>
                     prev.filter(item => item.id !== existingItem.id)
                 );
             } catch {
                 // Rollback on error
                 setShelfedBooks(prev => [...prev, existingItem]);
-                console.log('Failed to remove book from shelf.', 'error');
+               showToast('Failed to remove book from shelf.', 'error');
             }
         } else {
             try {// Add book to shelf
@@ -86,10 +88,10 @@ export function ShelfProvider({ children }) {
 
                 // Refresh shelf to get complete book data
                 await fetchBookShelf();
-                console.log(`"${book.title}" added to your shelf!`, 'success');
+                showToast(`"${book.title}" added to your shelf!`, 'success');
 
             } catch (err) {
-                console.log('Failed to add book to shelf.', err.message);
+                 showToast('Failed to add book to shelf.', 'error');
             }
 
         }
@@ -107,10 +109,10 @@ export function ShelfProvider({ children }) {
         );
         try {
             await updateReadingProgress(readingId, progress);
-            console.log(`Reading progress updated to ${progress}%!`, 'success');
+            showToast(`Reading progress updated to ${progress}%!`, 'success');
         } catch {
             setShelfedBooks(originalItems);
-            console.log('Failed to update progress.', 'error');
+            showToast('Failed to update progress.', 'error');
         }
     }, [shelfedBooks]);
 
@@ -122,10 +124,10 @@ export function ShelfProvider({ children }) {
         setShelfedBooks(prev => prev.filter(i => i.id !== readingId));
         try {
             await removeFromReadingList(readingId);
-            console.log(item ? `"${item.book.title}" removed from your shelf.` : 'Book removed from shelf.', 'info');
+           showToast(item ? `"${item.book.title}" removed from your shelf.` : 'Book removed from shelf.', 'info');
         } catch {
             setShelfedBooks(originalItems);
-            console.log('Failed to remove book from shelf.', 'error');
+            showToast('Failed to remove book from shelf.', 'error');
         }
     }, [shelfedBooks]);
 

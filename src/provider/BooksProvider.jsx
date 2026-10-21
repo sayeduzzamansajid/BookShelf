@@ -30,7 +30,7 @@ export default function BooksProvider({ children }) {
         if (searchDebounceRef.current) clearTimeout(searchDebounceRef.current);
         searchDebounceRef.current = setTimeout(() => {
             setDebouncedSearch(searchTerm);
-        }, 350);
+        }, 400);
         return () => clearTimeout(searchDebounceRef.current);
     }, [searchTerm]);
 
@@ -51,7 +51,7 @@ export default function BooksProvider({ children }) {
             setAllBooks(fetchedBooks);
             if (fetchedBooks.length > 0) {
                 const randomIndex = Math.floor(Math.random() * Math.min(fetchedBooks.length, 49));
-                console.log("random index ", randomIndex);
+                // console.log("random index ", randomIndex);
                 setSpotlightBook(fetchedBooks[randomIndex]);
             } else {
                 const randomIndex  = Math.floor(Math.random() * 50);
