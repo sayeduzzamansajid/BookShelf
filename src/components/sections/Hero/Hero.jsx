@@ -1,7 +1,9 @@
+import { useShelf } from '../../../hooks/useShelf';
 import spotbook from '/assets/images/clean-code.svg';
 
 
-function Hero() {
+function Hero({ onPageToggle }) {
+    const {shelfedBooks}= useShelf();
     return (
         <section className="relative overflow-hidden bg-linear-to-b from-[#111111] via-[#0E0E0E] to-[#0A0A0A] border-b border-neutral-800 py-10 sm:py-14 lg:py-20">
             {/* <!-- Ambient Glow & Tech Grid --> */}
@@ -48,13 +50,13 @@ function Hero() {
                             </a>
 
                             <a
-                                href="reading-list.html"
+                                onClick={() => onPageToggle('shelf')}
                                 className="px-6 py-3.5 bg-neutral-900/90 hover:bg-neutral-800 text-neutral-200 hover:text-white font-mono-code font-bold rounded-xl text-xs sm:text-sm uppercase tracking-wider border border-neutral-700 flex items-center justify-center gap-2.5 hover:-translate-y-0.5 transition-all min-h-12"
                             >
                                 <svg className="w-4 h-4 text-[#009866]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></svg>
                                 <span>My Reading Shelf</span>
                                 <span className="reading-list-count px-2 py-0.5 text-xs font-mono-code font-bold bg-[#009866] text-white rounded-full">
-                                    4
+                                   {shelfedBooks.length}
                                 </span>
                             </a>
                         </div>

@@ -14,7 +14,7 @@ const getProgressLabel = (progress) => {
 
 
 //Main Component
-function ShelfBookCard({ shelfedBook }) {
+function ShelfBookCard({ shelfedBook,updateProgress }) {
     const book = shelfedBook.book;
 
     const { text, color } = getProgressLabel(shelfedBook.progress);
@@ -70,7 +70,7 @@ function ShelfBookCard({ shelfedBook }) {
                     <select
                         data-reading-id={shelfedBook.id}
                         value={shelfedBook.progress}
-                        // onChange={e => updateProgress(id, Number(e.target.value))}
+                        onChange={e => updateProgress(shelfedBook.id, Number(e.target.value))}
                         className="progress-select bg-neutral-900 border border-neutral-700 text-white text-xs rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-[#0077BC] focus:border-transparent outline-none flex-1 font-mono-code cursor-pointer min-h-11"
                     >
                         <option value={0}>0% - Not Started</option>
@@ -80,7 +80,7 @@ function ShelfBookCard({ shelfedBook }) {
                         <option value={100}>100% - Completed</option>
                     </select>
                     <button
-                        // data-reading-id={id}
+                        data-reading-id={shelfedBook.id}
                         // onClick={() => removeFromShelf(id)}
                         className="btn-remove-reading-item lg:hidden px-3.5 py-2.5 bg-neutral-900 hover:bg-[#DC2626] text-neutral-300 hover:text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors border border-neutral-700 hover:border-red-600 flex items-center justify-center min-h-11 cursor-pointer"
                         title="Remove from Shelf"

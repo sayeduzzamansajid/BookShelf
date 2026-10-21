@@ -8,7 +8,7 @@ function HomePage(props) {
     return (
         <>
             <Header {...props} />
-            <Hero />
+            <Hero {...props}/>
             <BookCatalog />
             <Footer />
         </>

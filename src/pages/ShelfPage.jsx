@@ -1,8 +1,8 @@
 import MyShelf from "../components/sections/MyShelf/MyShelf";
 
-function ShelfPage() {
+function ShelfPage({onPageToggle}) {
     return (
-        <MyShelf/>
+        <MyShelf onPageToggle={onPageToggle}/>
     );
 }
 

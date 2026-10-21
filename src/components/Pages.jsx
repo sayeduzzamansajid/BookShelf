@@ -6,9 +6,8 @@ function Pages() {
     const [page, setPage] = useState("home");
     return (
         <>
-            {
-                page === 'home' ? <HomePage onPageToggle={setPage} /> : <ShelfPage />
-            }
+            {page === 'home' && <HomePage onPageToggle={setPage} />}
+            {page == "shelf" && <ShelfPage onPageToggle={setPage} />}
         </>
     );
 }
