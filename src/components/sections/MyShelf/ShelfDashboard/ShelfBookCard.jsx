@@ -1,3 +1,4 @@
+import { useState } from 'react';
 
 //  component's function 
 const getProgressColor = (progress) => {
@@ -14,11 +15,30 @@ const getProgressLabel = (progress) => {
 
 
 //Main Component
-function ShelfBookCard({ shelfedBook,updateProgress }) {
+function ShelfBookCard({ shelfedBook, updateProgress,onRemove }) {
+
     const book = shelfedBook.book;
+
+
+    const [isUpdating, setIsUpdating] = useState(false);
 
     const { text, color } = getProgressLabel(shelfedBook.progress);
     const barColor = getProgressColor(shelfedBook.progress);
+
+    const handleRemoveFromShelf = async (shelfedBookId) => {
+
+        setIsUpdating(true);
+        console.log("remove book id",shelfedBookId);
+        try {
+            await onRemove(shelfedBookId);
+        } catch (error) {
+            console.error("Shelf update failed:", error);
+        } finally {
+            setIsUpdating(false);
+        }
+    };
+
+
 
     return (
         < div className="bg-[#111111] rounded-2xl border border-neutral-800 p-4 sm:p-6 flex flex-col lg:flex-row gap-5 lg:gap-6 items-start lg:items-center justify-between shadow-lg hover:border-neutral-700 transition-all" >
@@ -81,7 +101,8 @@ function ShelfBookCard({ shelfedBook,updateProgress }) {
                     </select>
                     <button
                         data-reading-id={shelfedBook.id}
-                        // onClick={() => removeFromShelf(id)}
+                        onClick={() => handleRemoveFromShelf(shelfedBook.id)}
+                        disabled={isUpdating}
                         className="btn-remove-reading-item lg:hidden px-3.5 py-2.5 bg-neutral-900 hover:bg-[#DC2626] text-neutral-300 hover:text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors border border-neutral-700 hover:border-red-600 flex items-center justify-center min-h-11 cursor-pointer"
                         title="Remove from Shelf"
                     >
@@ -95,6 +116,8 @@ function ShelfBookCard({ shelfedBook,updateProgress }) {
             {/* <!-- Desktop Remove Action Button --> */}
             < div className="hidden lg:flex w-full lg:w-auto justify-end" >
                 <button
+                    onClick={()=>handleRemoveFromShelf(shelfedBook.id)}
+                    disabled={isUpdating}
                     data-reading-id="1"
                     className="btn-remove-reading-item px-4 py-2.5 bg-neutral-900 hover:bg-[#DC2626] text-neutral-300 hover:text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors border border-neutral-700 hover:border-red-600 flex items-center gap-2 cursor-pointer min-h-11"
                     title="Remove from Shelf"

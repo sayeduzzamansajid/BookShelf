@@ -106,19 +106,20 @@ export function ShelfProvider({ children }) {
         }
     }, [shelfedBooks]);
 
+    
     // Remove from shelf page directly by readingId
-    // const removeFromShelf = useCallback(async (readingId) => {
-    //     const item = shelfItems.find(i => i.id === readingId);
-    //     const originalItems = shelfItems;
-    //     setShelfItems(prev => prev.filter(i => i.id !== readingId));
-    //     try {
-    //         await removeFromReadingList(readingId);
-    //         console.log(item ? `"${item.book.title}" removed from your shelf.` : 'Book removed from shelf.', 'info');
-    //     } catch {
-    //         setShelfItems(originalItems);
-    //         console.log('Failed to remove book from shelf.', 'error');
-    //     }
-    // }, [shelfItems]);
+    const removeFromShelf = useCallback(async (readingId) => {
+        const item = shelfedBooks.find(i => i.id === readingId);
+        const originalItems = shelfedBooks;
+        setShelfedBooks(prev => prev.filter(i => i.id !== readingId));
+        try {
+            await removeFromReadingList(readingId);
+            console.log(item ? `"${item.book.title}" removed from your shelf.` : 'Book removed from shelf.', 'info');
+        } catch {
+            setShelfedBooks(originalItems);
+            console.log('Failed to remove book from shelf.', 'error');
+        }
+    }, [shelfedBooks]);
 
     const value = {
         shelfedBooks,
@@ -126,7 +127,8 @@ export function ShelfProvider({ children }) {
         error,
         isBookInShelf,
         updateProgress,
-        toggleShelf
+        toggleShelf,
+        removeFromShelf
 
     };
 

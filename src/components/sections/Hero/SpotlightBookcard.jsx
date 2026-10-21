@@ -1,20 +1,17 @@
-import {useState} from 'react';
+import { useState } from 'react';
 import { useShelf } from '../../../hooks/useShelf';
 import { useBooks } from '../../../hooks/useBooks';
 
 function SpotlightBookcard() {
     const { spotlightBook } = useBooks();
-
-    const {
-        toggleShelf,
-        isBookInShelf,
-    } = useShelf();
+    const { toggleShelf, isBookInShelf, } = useShelf();
+    const isOnShelf = isBookInShelf(spotlightBook.id);
 
     const [isUpdating, setIsUpdating] = useState(false);
+    
 
-    console.log("spotlightbook ", spotlightBook);
+    // console.log("spotlightbook ", spotlightBook);
     // const isOnShelf = false;
-    const isOnShelf = isBookInShelf(spotlightBook.id);
 
     const handleToggleShelf = async () => {
 
@@ -74,7 +71,7 @@ function SpotlightBookcard() {
                         </p>
 
                         <p className="text-xs text-neutral-400 line-clamp-3 leading-relaxed mb-4">
-                           {spotlightBook.description}
+                            {spotlightBook.description}
                         </p>
                     </div>
 
