@@ -1,13 +1,13 @@
-import { useCallback, useEffect, useState,useMemo } from 'react';
+import { useCallback, useEffect, useState, useMemo } from 'react';
 import { addToReadingList, getReadingList, removeFromReadingList, updateReadingProgress } from '../api/apis';
 import { ShelfContext } from '../context/ShelfContext';
 
 
 function computeSummary(items) {
-  const total = items.length;
-  const reading = items.filter(i => i.progress > 0 && i.progress < 100).length;
-  const completed = items.filter(i => i.progress === 100).length;
-  return { totalBooks: total, currentlyReading: reading, completedBooks: completed };
+    const total = items.length;
+    const reading = items.filter(i => i.progress > 0 && i.progress < 100).length;
+    const completed = items.filter(i => i.progress === 100).length;
+    return { totalBooks: total, currentlyReading: reading, completedBooks: completed };
 }
 
 
@@ -114,7 +114,7 @@ export function ShelfProvider({ children }) {
         }
     }, [shelfedBooks]);
 
-    
+
     // Remove from shelf page directly by readingId
     const removeFromShelf = useCallback(async (readingId) => {
         const item = shelfedBooks.find(i => i.id === readingId);
@@ -139,6 +139,7 @@ export function ShelfProvider({ children }) {
         toggleShelf,
         removeFromShelf,
         summary,
+        refetch: fetchBookShelf,
 
     };
 

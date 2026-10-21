@@ -1,5 +1,7 @@
+import { useBooks } from "../../../hooks/useBooks";
 
 function SearchBar() {
+    const { searchTerm, setSearchTerm } = useBooks();
     return (
         <div className="hidden md:flex flex-1 max-w-md mx-4">
             <div className="relative w-full">
@@ -12,8 +14,11 @@ function SearchBar() {
                 <input
                     type="text"
                     id="search-input"
+                    value={searchTerm}
+                    onChange={e => setSearchTerm(e.target.value)}
                     placeholder="Search books by title, author, or genre..."
                     className="w-full pl-10 pr-4 py-2.5 bg-neutral-900/90 border border-neutral-800 rounded-xl text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#0077BC] focus:ring-1 focus:ring-[#0077BC] transition-all font-medium"
+                    style={{ fontFamily: "'Inter', sans-serif" }}
                 />
             </div>
         </div>

@@ -2,7 +2,7 @@
 // Use as a route fallback (path="*") or for "no books found" (set variant="search").
 
 export default function NotFound({
-  variant = "page", // "page" | "search"
+  variant = "search", // "page" | "search"
   title,
   message,
   query,

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState,useRef } from 'react';
-import { getBooks, getGenres } from '../api/apis';
+import { useCallback, useEffect, useState, useRef } from 'react';
+import { getBooks, getGenres, getOneBooks } from '../api/apis';
 import { BooksContext } from '../context/BooksContext';
 import sortBooksList from '../utils/sortBookList';
 
@@ -54,7 +54,10 @@ export default function BooksProvider({ children }) {
                 console.log("random index ", randomIndex);
                 setSpotlightBook(fetchedBooks[randomIndex]);
             } else {
-                setSpotlightBook(null);
+                const randomIndex  = Math.floor(Math.random() * 50);
+                const book = await getOneBooks(randomIndex);
+                // setSpotlightBook(null);
+                setSpotlightBook(book.data);
             }
 
         } catch (err) {
@@ -121,8 +124,7 @@ export default function BooksProvider({ children }) {
         selectedGenre, setSelectedGenre,
         selectedRating, setSelectedRating,
         resetFilters,
-
-
+        searchTerm, setSearchTerm
     };
 
     return (

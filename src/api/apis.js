@@ -17,6 +17,16 @@ export async function getBooks(params = {}) {
   return result;
 }
 
+export async function getOneBooks(bookId) {
+  const url = `${BASE_URL}/books/${bookId}`;
+  const res = await fetch(url);
+  const result = await res.json();
+  if (!res.ok) throw new Error('Failed to fetch books');
+  console.log(result.data);
+  console.log(`book get: ${result}`);
+  return result;
+}
+
 // Genres API
 export async function getGenres() {
   const res = await fetch(`${BASE_URL}/genres`);
