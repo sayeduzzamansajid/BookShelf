@@ -2,8 +2,7 @@ import { useShelf } from "../../../../hooks/useShelf";
 
 function ShelfNavigation({ onPageToggle }) {
     const { shelfedBooks } = useShelf();
-
-    console.log(shelfedBooks);
+    
     return (
         <header className="sticky top-0 z-40 bg-[#111111]/95 backdrop-blur-md border-b border-neutral-800 transition-all">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -7,7 +7,7 @@ function MyShelf({onPageToggle}) {
     return (
         <div className="min-h-screen flex flex-col antialiased selection:bg-[#0077BC] selection:text-white overflow-x-hidden">
             <ShelfHeader onPageToggle={onPageToggle} />
-            <ShelfDashboard />
+            <ShelfDashboard onPageToggle={onPageToggle} />
             <Footer />
         </div>
     );

@@ -1,12 +1,13 @@
 import { useBooks } from '../../../hooks/useBooks';
+import Loading from '../../common/Loading';
 import SpotlightBookcard from './SpotlightBookcard';
 
 
 function SpotLightBook() {
 
-    const { loading } = useBooks();
-    if (loading) {
-        return <div>Loading</div>;
+    const { sptloading } = useBooks();
+    if (sptloading) {
+        return <Loading message = "Loading SpotLight Book"/>
     }
     return (
         <div className="lg:col-span-5 w-full">

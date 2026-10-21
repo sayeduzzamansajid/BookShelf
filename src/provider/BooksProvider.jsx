@@ -7,6 +7,7 @@ import sortBooksList from '../utils/sortBookList';
 export default function BooksProvider({ children }) {
     //loading and error states
     const [loading, setLoading] = useState(true);
+    const [sptloading, setSptLoading] = useState(true);
     const [error, setError] = useState(null);
 
     // All and displayed book lists
@@ -49,16 +50,7 @@ export default function BooksProvider({ children }) {
             const data = await getBooks(params);
             const fetchedBooks = data.data || [];
             setAllBooks(fetchedBooks);
-            if (fetchedBooks.length > 0) {
-                const randomIndex = Math.floor(Math.random() * Math.min(fetchedBooks.length, 49));
-                // console.log("random index ", randomIndex);
-                setSpotlightBook(fetchedBooks[randomIndex]);
-            } else {
-                const randomIndex  = Math.floor(Math.random() * 50);
-                const book = await getOneBooks(randomIndex);
-                // setSpotlightBook(null);
-                setSpotlightBook(book.data);
-            }
+            
 
         } catch (err) {
             setError(err.message || 'Failed to fetch books. Ensure the backend is running on port 4020.');
@@ -68,7 +60,6 @@ export default function BooksProvider({ children }) {
     }, [selectedGenre, debouncedSearch, selectedRating]);
 
     //useEffect for fetching all Books at once 
-
     useEffect(() => {
         const initFetch = async () => {
             await fetchAllBooks();
@@ -76,6 +67,30 @@ export default function BooksProvider({ children }) {
         initFetch();
     }, [fetchAllBooks]);
 
+    // Fetch Spotlight books 
+    const fetchSpotlightBook = useCallback(async () => {
+        setSptLoading(true);
+        try {
+            const randomIndex = Math.floor(Math.random() * 50);
+
+            const book = await getOneBooks(randomIndex);
+
+            setSpotlightBook(book.data);
+        } catch (err) {
+            console.error("Failed to fetch spotlight book:", err);
+        }
+        finally{
+            setSptLoading(false);
+        }
+    }, []);
+
+    // Pick spotlight book only when BookProvider mounts
+    useEffect(() => {
+        const initFetch = async () => {
+            await fetchSpotlightBook();
+        };
+        initFetch();
+    }, [fetchSpotlightBook]);
 
     // Client-side sorting on books
     useEffect(() => {
@@ -100,17 +115,7 @@ export default function BooksProvider({ children }) {
         setSelectedRating('any');
     }, []);
 
-
-    // Spotlight pick (first sorted book)
-    // const spotlightBook = sortedBooks.length > 0 ? sortedBooks[0] : null;
-
-    // Random value generated once per provider mount
-    // const [randomValue] = useState(() => Math.random());
-
-    // Select random spotlight book
-    // const spotlightBook = allBooks.length > 0
-    //     ? allBooks[Math.floor(randomValue * allBooks.length)]
-    //     : allBooks[Math.floor(randomValue)];
+    
 
 
     const value = {
@@ -124,7 +129,7 @@ export default function BooksProvider({ children }) {
         selectedGenre, setSelectedGenre,
         selectedRating, setSelectedRating,
         resetFilters,
-        searchTerm, setSearchTerm
+        searchTerm, setSearchTerm,sptloading
     };
 
     return (

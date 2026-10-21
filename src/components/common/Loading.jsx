@@ -1,6 +1,3 @@
-// Loading.jsx — BookShelf loading states (spinner + skeleton grid)
-// Theme: #0A0A0A bg, #111111 cards, neutral-800 borders, #0077BC primary, #009866 accent
-// Fonts: font-display (Archivo Black), font-mono-code (JetBrains Mono)
 
 export default function Loading({
   message = "Loading your Books",

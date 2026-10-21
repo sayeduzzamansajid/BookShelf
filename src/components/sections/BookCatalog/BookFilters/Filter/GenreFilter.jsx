@@ -3,7 +3,7 @@ import GenreCard from './GenreCard';
 
 function GenreFilter({ genres }) {
     const {selectedGenre,setSelectedGenre}= useBooks();
-    // const selectedGenre = true;
+    
     const activeGenreClass = 'bg-[#0077BC] text-white border-[#0077BC]';
     const inactiveGenreClass = 'bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700';
     return (

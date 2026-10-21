@@ -28,7 +28,6 @@ function ShelfBookCard({ shelfedBook, updateProgress,onRemove }) {
     const handleRemoveFromShelf = async (shelfedBookId) => {
 
         setIsUpdating(true);
-        console.log("remove book id",shelfedBookId);
         try {
             await onRemove(shelfedBookId);
         } catch (error) {

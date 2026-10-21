@@ -2,12 +2,10 @@ import { useBooks } from "../../../hooks/useBooks";
 import { useShelf } from "../../../hooks/useShelf";
 
 function HeroContent({ onPageToggle }) {
-    
-    const { shelfedBooks,loading } = useShelf();
-    const {allBooks} =useBooks()
-    if (loading) {
-        return <div>Loading</div>;
-    }
+
+    const { shelfedBooks } = useShelf();
+    const { allBooks } = useBooks()
+
     return (
         <>
             {/* <!-- Live Indicator Badge --> */}
@@ -33,15 +31,15 @@ function HeroContent({ onPageToggle }) {
             </p>
 
             {/* <!-- Primary & Secondary CTA Buttons --> */}
-            <div 
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto mb-8 sm:mb-10">
+            <div
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto mb-8 sm:mb-10">
                 <button
-                onClick={() => {
-                  onPageToggle('home');
-                  setTimeout(() => {
-                    document.getElementById('books-catalog')?.scrollIntoView({ behavior: 'smooth' });
-                  }, 100);
-                }}
+                    onClick={() => {
+                        onPageToggle('home');
+                        setTimeout(() => {
+                            document.getElementById('books-catalog')?.scrollIntoView({ behavior: 'smooth' });
+                        }, 100);
+                    }}
                     className="px-6 py-3.5 bg-[#0077BC] hover:bg-[#006097] text-white font-mono-code font-bold rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-lg shadow-[#0077BC]/30 hover:shadow-[#0077BC]/50 hover:-translate-y-0.5 transition-all min-h-12"
                 >
                     <span>Explore {allBooks.length} Books</span>

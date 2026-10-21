@@ -39,12 +39,7 @@ export function ShelfProvider({ children }) {
         initFetch();
     }, [fetchBookShelf]);
 
-    // Fast book presence lookup
-    // const shelfBookIds = useMemo(() => new Set(shelfItems.map(i => i.bookId)), [shelfItems]);
-
-    // const isBookInShelf = useCallback((bookId) => {
-    //     return shelfBookIds.has(bookId);
-    // }, [shelfBookIds]);
+    
 
     // Compute metrics
     const summary = useMemo(() => computeSummary(shelfedBooks), [shelfedBooks]);
@@ -91,7 +86,7 @@ export function ShelfProvider({ children }) {
                 showToast(`"${book.title}" added to your shelf!`, 'success');
 
             } catch (err) {
-                 showToast('Failed to add book to shelf.', 'error');
+                 showToast('Failed to add book to shelf.', err.message);
             }
 
         }

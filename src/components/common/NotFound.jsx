@@ -1,5 +1,4 @@
-// NotFound.jsx — BookShelf 404 / empty-result state
-// Use as a route fallback (path="*") or for "no books found" (set variant="search").
+
 
 export default function NotFound({
   variant = "search", // "page" | "search"

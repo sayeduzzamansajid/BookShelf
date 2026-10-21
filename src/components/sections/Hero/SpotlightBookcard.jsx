@@ -10,8 +10,6 @@ function SpotlightBookcard() {
     const [isUpdating, setIsUpdating] = useState(false);
     
 
-    // console.log("spotlightbook ", spotlightBook);
-    // const isOnShelf = false;
 
     const handleToggleShelf = async () => {
 
