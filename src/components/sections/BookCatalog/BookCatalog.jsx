@@ -1,4 +1,7 @@
 import { useBooks } from '../../../hooks/useBooks';
+import ErrorMessage from '../../common/ErrorMessage';
+import Loading from '../../common/Loading';
+import NotFound from '../../common/NotFound';
 import BookFilterHeader from './BookFilters/BookFilterHeader';
 import BookFilterSidebar from './BookFilters/BookFilterSidebar';
 import GenreFilter from './BookFilters/Filter/GenreFilter';
@@ -7,7 +10,7 @@ import MobileGenreChip from './BookFilters/MobileGenreChip';
 import BookListing from './BookListing/BookListing';
 
 function BookCatalog() {
-    const { genres } = useBooks();
+    const { genres, loading, error, allBooks,selectedGenre,selectedRating } = useBooks();
     return (
         <>
             <main id="books-catalog" className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 w-full scroll-mt-20">
@@ -35,8 +38,24 @@ function BookCatalog() {
                         </aside>
                     </BookFilterSidebar>
 
+                    {/* Loading State */}
+                    {loading && (
+                        <Loading message={`loading your ${selectedGenre} Books Rated ${selectedRating}`} />
+                    )}
+
+                    {/* Error State */}
+                    {!loading && error && (
+                        <ErrorMessage title="Something went wrong" message={error.message} />
+                    )}
+
+                    {/* Empty State */}
+                    {!loading && !error && allBooks.length === 0 && (
+                        <NotFound />
+                    )}
                     {/* <!-- Main Book Catalog Area --> */}
-                    <BookListing />
+                    {!loading && !error && allBooks.length > 0 && (
+                        <BookListing />
+                    )}
 
                 </div>
             </main>

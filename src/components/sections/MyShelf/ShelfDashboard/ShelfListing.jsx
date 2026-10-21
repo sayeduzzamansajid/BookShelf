@@ -3,8 +3,9 @@ import ShelfBookCard from './ShelfBookCard';
 import ShelfListingHeader from './ShelfListingHeader';
 
 function ShelfListing() {
-    const { shelfedBooks, updateProgress,removeFromShelf } = useShelf();
-    console.log(shelfedBooks);
+    const { shelfedBooks, updateProgress, removeFromShelf } = useShelf();
+    // console.log(shelfedBooks);
+
     return (
         <section>
             <ShelfListingHeader />

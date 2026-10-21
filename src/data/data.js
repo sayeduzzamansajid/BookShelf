@@ -28,7 +28,7 @@ export const statsData = [
 export const ratings = [
     {
         id: 1,
-        value: '0',
+        value: 'any',
         label: 'Any Rating',
         display: 'All'
 

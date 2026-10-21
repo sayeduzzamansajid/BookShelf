@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState,useRef } from 'react';
 import { getBooks, getGenres } from '../api/apis';
 import { BooksContext } from '../context/BooksContext';
 import sortBooksList from '../utils/sortBookList';
@@ -17,10 +17,22 @@ export default function BooksProvider({ children }) {
     // Genres from server state
     const [genres, setGenres] = useState([]);
 
-    //sorting, filter, others states
+    //searchi sorting, filter, others states
     const [sortby, setSortby] = useState('newest');
     const [selectedGenre, setSelectedGenre] = useState('all');
-    const [selectedRating, setSelectedRating] = useState('0');
+    const [selectedRating, setSelectedRating] = useState('any');
+    const [searchTerm, setSearchTerm] = useState('');
+    // Debounced search query
+    const [debouncedSearch, setDebouncedSearch] = useState('');
+    const searchDebounceRef = useRef(null);
+
+    useEffect(() => {
+        if (searchDebounceRef.current) clearTimeout(searchDebounceRef.current);
+        searchDebounceRef.current = setTimeout(() => {
+            setDebouncedSearch(searchTerm);
+        }, 350);
+        return () => clearTimeout(searchDebounceRef.current);
+    }, [searchTerm]);
 
 
 
@@ -30,16 +42,16 @@ export default function BooksProvider({ children }) {
         setError(null);
         try {
             const params = {};
+            if (debouncedSearch) params.search = debouncedSearch;
             if (selectedGenre && selectedGenre !== 'all') params.genre = selectedGenre;
-            if (selectedRating && selectedRating !== '0') params.minRating = selectedRating;
+            if (selectedRating && selectedRating !== 'any') params.minRating = selectedRating;
             params.sort = 'newest';
             const data = await getBooks(params);
             const fetchedBooks = data.data || [];
             setAllBooks(fetchedBooks);
             if (fetchedBooks.length > 0) {
                 const randomIndex = Math.floor(Math.random() * Math.min(fetchedBooks.length, 49));
-                console.log("random index ",randomIndex);
-
+                console.log("random index ", randomIndex);
                 setSpotlightBook(fetchedBooks[randomIndex]);
             } else {
                 setSpotlightBook(null);
@@ -50,7 +62,7 @@ export default function BooksProvider({ children }) {
         } finally {
             setLoading(false);
         }
-    }, [selectedGenre, selectedRating]);
+    }, [selectedGenre, debouncedSearch, selectedRating]);
 
     //useEffect for fetching all Books at once 
 
@@ -82,7 +94,7 @@ export default function BooksProvider({ children }) {
     // Reset filters helper
     const resetFilters = useCallback(() => {
         setSelectedGenre('all');
-        setSelectedRating('0');
+        setSelectedRating('any');
     }, []);
 
 

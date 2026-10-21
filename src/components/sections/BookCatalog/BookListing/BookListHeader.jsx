@@ -1,10 +1,12 @@
+import { useBooks } from "../../../../hooks/useBooks";
 
 function BookListHeader({ onSort }) {
+    const {allBooks}=useBooks()
     return (
         <div className="bg-[#111111] border border-neutral-800 rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
             <div className="flex items-center gap-3">
                 <span id="books-count" className="font-display text-sm sm:text-base text-white tracking-wide uppercase">
-                    50 Books available
+                    {allBooks.length} Books available
                 </span>
             </div>
 
