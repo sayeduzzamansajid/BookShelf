@@ -1,4 +1,4 @@
-const BASE_URL = 'http://localhost:4020/api';
+const BASE_URL = (import.meta.env.VITE_BASE_URL || 'http://localhost:4020/api').replace(/\/$/, '');
 
 // Books API
 export async function getBooks(params = {}) {
